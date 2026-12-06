@@ -15,7 +15,9 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
-
+    
+    const categoryFilter = document.getElementById(`category-filter`);
+    categoryFilter.addEventListener(`change`, renderEquipmentList);
 
     const checkoutForm = document.getElementById(`checkout-form`);
     checkoutForm.addEventListener(`submit`, handleCheckoutSubmit);
@@ -32,8 +34,27 @@ function start() {
 async function renderEquipmentList() {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
+    const categoryFilter = document.getElementById(`category-filter`);
 
-    container.innerHTML = items.map(item => `
+    if (categoryFilter.options.length === 1) {
+        const categories = [...new Set(items.map(item => item.category))];
+
+        categoryFilter.innerHTML = `
+        <option value="all">All</option>
+        ${categories.map(category => `
+            <option value="${category}">${category}</option>
+
+
+        `).join(``)}`;
+    }
+
+    const selectedCategory = categoryFilter.value;
+    
+    const filterItems = selectedCategory === `all` 
+        ? items 
+        : items.filter(item => item.category === selectedCategory);
+    container.innerHTML = filterItems.map(item => `
+
     <li class="equipment-card status-${item.status}">
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
