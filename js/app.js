@@ -15,6 +15,13 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
+
+
+    const checkoutForm = document.getElementById(`checkout-form`);
+    checkoutForm.addEventListener(`submit`, handleCheckoutSubmit);
+
+    const closeButton = document.getElementById(`close-checkout`);
+    closeButton.addEventListener(`click`, closeCheckoutModal);
 }
 
 /**
@@ -31,7 +38,22 @@ async function renderEquipmentList() {
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
         <p>Status: <strong>${item.status}</strong></p>
+        ${item.status === `available` 
+            ? `<button class="checkout-btn" data-id="${item.id}">
+                Checkout
+            </button>` 
+            :``
+
+        }
     </li>`).join('');
+
+    const buttons = container.querySelectorAll(`.checkout-btn`);
+
+    buttons.forEach(button => {
+        button.addEventListener(`click`, () => {
+            openCheckoutModal(button.dataset.id);
+        });
+    });
 }
 
 /**
@@ -59,3 +81,37 @@ async function renderActiveLoans() {
     `;
     }).join('');
 }
+function openCheckoutModal(equipmentId) {
+    document.getElementById(`equipment-id`).value = equipmentId;
+
+    document.getElementById(`checkout-modal`).classList.remove(`hidden`);}
+
+async function  handleCheckoutSubmit(event) {
+    event.preventDefault();
+
+    const equipmentId = document.getElementById(`equipment-id`).value;
+    const borrowerName = document.getElementById('borrower-name').value;
+    const borrowerEmail = document.getElementById('borrower-email').value;
+    const dueDate = document.getElementById(`return-date`).value;
+
+    await dataService.saveLoan({
+        equipmentId,
+        borrowerName,
+        borrowerEmail,
+        dueDate
+    });
+
+    document.getElementById(`checkout-form`).reset();
+    closeCheckoutModal();
+
+    // Refresh the equipment and active loans
+    renderEquipmentList();
+    renderActiveLoans();
+
+}
+function closeCheckoutModal(){
+    document.getElementById(`checkout-modal`).classList.add(`hidden`);
+}
+    
+
+
