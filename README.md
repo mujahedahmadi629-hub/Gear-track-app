@@ -75,3 +75,16 @@ const equipment = await dataService.getEquipment();
 * **`GT-108` (High):** Client-Side CSV Data Export
 
 Refer to `backlog.md` for full acceptance criteria. Core tickets are mandatory; complete 2 of the 4 Stretch tickets.
+
+GT-103: DOM-Based XSS Mitigation
+
+Originally, the program rendered equipment and active loan information using innerHTML with template literals. Because the browser might read user-provided input as HTML, potentially enabling the execution of malicious scripts, this posed a security risk. This is called Cross-Site Scripting (XSS) based on the DOM.
+
+The rendering routines in app.js were redesigned to use document in order to fix this vulnerability.Instead of using innerHTML to inject unsanitized user input, use createElement(), textContent, and appendChild().
+
+By using textContent, user-provided data is guarantyd to be shown as plain text instead than being interpreted as HTML. This stops harmful event-handler characteristics and inserted script tags from running.
+The changes  were tested using the following inputs:
+<script>alert('xss')</script>
+
+<img src="x" onerror="alert(1)">
+The test inputs were handled as text and did not execute JavaScript.

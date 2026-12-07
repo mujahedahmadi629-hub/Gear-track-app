@@ -1,6 +1,8 @@
 
 ADR-001: Implement Checkout Form Modal
 
+Status: Accepted
+
 Date: 06 December 2026
 
 Context

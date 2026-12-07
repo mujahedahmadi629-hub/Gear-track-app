@@ -36,16 +36,22 @@ async function renderEquipmentList() {
     const items = await dataService.getEquipment();
     const categoryFilter = document.getElementById(`category-filter`);
 
-    if (categoryFilter.options.length === 1) {
-        const categories = [...new Set(items.map(item => item.category))];
+   if (categoryFilter.options.length === 1) {
+    const categories = [...new Set(items.map(item => item.category))];
+    categoryFilter.replaceChildren();
 
-        categoryFilter.innerHTML = `
-        <option value="all">All</option>
-        ${categories.map(category => `
-            <option value="${category}">${category}</option>
+    const allOption = document.createElement(`option`);
+    allOption.value = `all`;
+    allOption.textContent = `All`;
+    categoryFilter.appendChild(allOption);
 
-
-        `).join(``)}`;
+    categories.forEach(category =>{
+        const option = document.createElement(`option`);
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+    });
+    
     }
 
     const selectedCategory = categoryFilter.value;
@@ -53,28 +59,50 @@ async function renderEquipmentList() {
     const filterItems = selectedCategory === `all` 
         ? items 
         : items.filter(item => item.category === selectedCategory);
-    container.innerHTML = filterItems.map(item => `
+    container.replaceChildren();
 
-    <li class="equipment-card status-${item.status}">
-        <h3>${item.name}</h3>
-        <span class="badge">${item.category}</span>
-        <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === `available` 
-            ? `<button class="checkout-btn" data-id="${item.id}">
-                Checkout
-            </button>` 
-            :``
+    filterItems.forEach(item => {
+        const card = document.createElement(`li`);
+        card.className = `equipment-card status-${item.status}`;
+
+        const title = document.createElement(`h3`);
+        title.textContent = item.name;
+
+        const badge = document.createElement(`span`);
+        badge.className = `badge`;
+        badge.textContent = item.category;
+
+        const status = document.createElement(`p`);
+        status.textContent = `Status: `;
+
+        const statusValue = document.createElement(`strong`);
+        statusValue.textContent = item.status;
+
+        status.appendChild(statusValue);
+
+        card.appendChild(title);
+        card.appendChild(badge);
+        card.appendChild(status);
+        
+        if (item.status ===`available`) {
+            const button = document.createElement(`button`);
+            button.className = `checkout-btn`;
+            button.dataset.id = item.id;
+            button.textContent = `Checkout`;
+
+            button.addEventListener(`click`, () => {
+                openCheckoutModal(item.id);
+                
+            });
+            
+            card.appendChild(button);
 
         }
-    </li>`).join('');
 
-    const buttons = container.querySelectorAll(`.checkout-btn`);
-
-    buttons.forEach(button => {
-        button.addEventListener(`click`, () => {
-            openCheckoutModal(button.dataset.id);
-        });
+        container.appendChild(card);
     });
+
+    
 }
 
 /**
@@ -82,26 +110,51 @@ async function renderEquipmentList() {
  * It also looks up the equipment name for each loan.
  */
 async function renderActiveLoans() {
-    const container = document.getElementById('active-loans-list');
+    const container = document.getElementById(`active-loans-list`);
     const loans = await dataService.getLoans();
     const equipment = await dataService.getEquipment();
 
+    container.replaceChildren();
+
     if (loans.length === 0) {
-        container.innerHTML = '<p>No active loans.</p>';
+        const message = document.createElement('p');
+        message.textContent = 'No active Loans.';
+        container.appendChild(message);
         return;
     }
 
-    container.innerHTML = loans.map(loan => {
-        const item = equipment.find(e => e.id === loan.equipmentId);
-        return `
-    <div class="loan-card" data-loan-id="${loan.id}">
-        <h4>${item ? item.name : 'Unknown Equipment'}</h4>
-        <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
-        <p><strong>Due Date:</strong> ${loan.dueDate}</p>
-    </div>
-    `;
-    }).join('');
+    loans.forEach(loan => {
+        const item = equipment.find(e => e.id ===loan.equipmentId);
+
+        const loanCard = document.createElement(`div`);
+        loanCard.className = `loan-card`;
+        loanCard.dataset.loanId = loan.id;
+
+        const title = document.createElement(`h4`);
+        title.textContent = item ? item.name : `Unknown Equipment`;
+
+        const borrower = document.createElement(`p`);
+        borrower.textContent = `Borrower: `;
+
+        const borrowerDetails = document.createElement(`strong`);
+        borrowerDetails.textContent = `${loan.borrowerName} (${loan.borrowerEmail})`;
+
+        const dueDate = document.createElement(`p`);
+        dueDate.textContent = `Due Date: ${loan.dueDate}`;
+        
+
+        borrower.appendChild(borrowerDetails);
+
+        loanCard.appendChild(title);
+        loanCard.appendChild(borrower);
+        loanCard.appendChild(dueDate);
+
+        container.appendChild(loanCard);
+    });
 }
+    
+
+
 function openCheckoutModal(equipmentId) {
     document.getElementById(`equipment-id`).value = equipmentId;
 

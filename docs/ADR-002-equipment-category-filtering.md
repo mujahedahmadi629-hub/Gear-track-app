@@ -1,4 +1,5 @@
 ADR-002: Equipment Category Filtering
+Status: Accepted
 Date: 06 December 2026
 
 Context
