@@ -116,14 +116,16 @@ async function renderActiveLoans() {
 
     container.replaceChildren();
 
-    if (loans.length === 0) {
+    const activeLoans = loans.filter(loan => loan.status === `active`);
+
+    if (activeLoans.length === 0) {
         const message = document.createElement('p');
         message.textContent = 'No active Loans.';
         container.appendChild(message);
         return;
     }
 
-    loans.forEach(loan => {
+    activeLoans.forEach(loan => {
         const item = equipment.find(e => e.id ===loan.equipmentId);
 
         const loanCard = document.createElement(`div`);
@@ -148,6 +150,19 @@ async function renderActiveLoans() {
         loanCard.appendChild(title);
         loanCard.appendChild(borrower);
         loanCard.appendChild(dueDate);
+
+        const returnButton = document.createElement(`button`);
+        returnButton.textContent = `Mark Returned`;
+        returnButton.className = `return-btn`;
+
+        returnButton.addEventListener(`click`, async () => {
+            await dataService.returnLoan(loan.id);
+
+            renderEquipmentList();
+            renderActiveLoans();
+        });
+
+        loanCard.appendChild(returnButton);
 
         container.appendChild(loanCard);
     });

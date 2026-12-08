@@ -88,3 +88,31 @@ The changes  were tested using the following inputs:
 
 <img src="x" onerror="alert(1)">
 The test inputs were handled as text and did not execute JavaScript.
+
+GT-104: Return Equipment Flow
+Overview
+The ability for users to designate borrowed equipment as returned and have it immediately made available for checkout again has been implemented.
+
+
+Features Implemented
+DataService.js now has a returnLoan(loanId) method.
+Every active loan card now has a Mark Returned button.
+When the return button is pressed, the loan status is changed from active to returned.
+The corresponding equipment status was changed from loaned to available.
+As soon as the equipment was returned, the equipment list and active loans display were refreshed.
+The Active Loans area is cleared of returned loans.
+
+
+
+Testing 
+1-found a current equipment loan by opening GearTrack.
+2-The Mark Returned button was clicked.
+3-confirmed that the loan's status was changed to returned.
+4-confirmed that the status of the item had changed to available.
+5-confirmed that the loan that was repaid had vanished from the Active Loans area.
+6-confirmed that the returned equipment's Checkout button was once again accessible.
+
+Result
+The equipment return flow functions as it should. Only active loans are shown in the Active Loans section, and returned equipment is made available for future checkout.
+
+
