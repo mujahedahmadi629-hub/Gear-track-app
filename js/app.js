@@ -116,7 +116,24 @@ async function renderActiveLoans() {
 
     container.replaceChildren();
 
+    const now = new Date();
+    const today = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, `0`),
+        String(now.getDate()).padStart(2, `0`)
+
+    ].join(`-`);
+
     const activeLoans = loans.filter(loan => loan.status === `active`);
+
+    const overdueLoans = activeLoans.filter(loan => loan.dueDate < today);
+
+    const overdueSummary = document.createElement(`span`);
+    overdueSummary.className = `overdue-summary`;
+    overdueSummary.textContent = `${overdueLoans.length} Overdue Loans`;
+
+    container.appendChild(overdueSummary);
+
 
     if (activeLoans.length === 0) {
         const message = document.createElement('p');
@@ -129,7 +146,11 @@ async function renderActiveLoans() {
         const item = equipment.find(e => e.id ===loan.equipmentId);
 
         const loanCard = document.createElement(`div`);
-        loanCard.className = `loan-card`;
+
+        loanCard.className = loan.dueDate < today
+            ? `loan-card overdue`
+            : `loan-card`;
+
         loanCard.dataset.loanId = loan.id;
 
         const title = document.createElement(`h4`);
@@ -158,8 +179,8 @@ async function renderActiveLoans() {
         returnButton.addEventListener(`click`, async () => {
             await dataService.returnLoan(loan.id);
 
-            renderEquipmentList();
-            renderActiveLoans();
+            await renderEquipmentList();
+            await renderActiveLoans();
         });
 
         loanCard.appendChild(returnButton);

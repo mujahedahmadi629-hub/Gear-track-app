@@ -57,6 +57,7 @@ const equipment = await dataService.getEquipment();
 * **Data Seeding & Persistence:** Automated initial data bootstrap into `localStorage` if empty.
 * **Equipment List View:** Dynamic rendering of current department equipment with categories and availability status.
 * **Active Loans View:** Dynamic rendering of current active gear loans, detailing borrower contact info and return due dates.
+* **Overdue Loan Awareness:** automatically detects past-due active loans, shows an overdue loan counter, and highlights past-due loan cards.
 
 ## Feature Backlog Overview
 
@@ -115,4 +116,27 @@ Testing
 Result
 The equipment return flow functions as it should. Only active loans are shown in the Active Loans section, and returned equipment is made available for future checkout.
 
+GT- 105: Overdue Loan Awareness
 
+Overview
+Active equipment loans that are past their return deadline are now identified by the application. Equipment that has not been returned on time is easily identified by department staff thanks to the visual highlighting of overdue loans.
+
+Features Implemented 
+
+renderActiveLoans() function.
+An extra overdue CSS class is applied to loan cards that are past due.
+To make them simple to spot, the past-due cards have a red border and background hue.
+The number of past-due active loans is shown at the top of the Active Loans list in an overdue summary pill.
+Every time an active loan is made, the overdue count is adjusted.
+
+
+Testing
+1-GearTrack was launched in the web browser.
+2-I looked for an active loan with a 2026-08-15 due date.
+3-verified that there was a red border and backdrop on the past-due loan card.
+4-verified that there was one outstanding loan included in the overdue summary.
+
+
+Result 
+
+The overdue debt awareness tool functions as it should. The overdue counter shows the accurate number of past-due loans, and active loans with due dates earlier than the current date are highlighted.

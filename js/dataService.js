@@ -122,7 +122,7 @@ export const dataService = {
     /**
      * Mark a loan as returned and make its equipment available again.
      * @param {string} loanId - The ID of the loan to return.
-     * @returns {Promise<loan<underfined>} The updated loan record.
+     * @returns {Promise<Loan|undefined>} The updated loan record.
      */
 
     async returnLoan(loanId) {
