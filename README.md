@@ -140,3 +140,35 @@ Testing
 Result 
 
 The overdue debt awareness tool functions as it should. The overdue counter shows the accurate number of past-due loans, and active loans with due dates earlier than the current date are highlighted.
+
+GT-106: Live Inventory Search & Debouncing
+
+Overview
+
+Department workers may now easily find specific equipment by name or ID without having to reload the website thanks to a live inventory search tool.
+The equipment list is situated beneath the search input. The equipment list is automatically filtered by the search word as the user types.
+
+Features Implemented 
+
+-In index.html, an equipment search input area has been added above -the equipment list.
+-In app.js, a reusable debounce() utility method was implemented.
+-To stop the filtering mechanism from operating excessively as users -input, a 300 ms debounce delay was added.
+-You can search equipment by ID or name.
+-Case is not a factor in search matching.
+-The current equipment category filter is integrated with the search.
+-When no equipment matches the search query, an inline "No equipment found" notice is added.
+-You don't need to restart the page to see the updated search results.
+
+Testing
+1-The web browser was used to launch GearTrack.
+2-entered the name of an item of equipment into the search field and verified that the equipment matched.
+3-verified that the matching item displayed after conducting a search using an equipment ID.
+4-tested both the search field and the category filter.
+5-confirmed that no equipment was discovered after entering a search keyword that did not match any equipment. A message showed up.
+6-verified that the equipment list reappeared after clearing the search field.
+7-After examining the equipment, the search was tested.
+8-used the Mark Returned button to return the equipment and verified that the search was still active.
+
+Result
+
+The live inventory search function works as it should. The search updates the equipment list without requiring a page reload, and staff may easily find equipment by name or ID. The empty-state message gives explicit feedback when no matching equipment is identified, and the 300 ms debounce minimises pointless filtering actions.
