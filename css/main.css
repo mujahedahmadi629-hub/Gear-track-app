@@ -62,6 +62,20 @@ body {
         grid-template-columns: 1fr 1fr;
     }
 }
+@media (max-width: 767px) {
+    body {
+        padding: 12px;
+    }
+    .app-header {
+        padding: 14px;
+    }
+    .panel {
+        padding: 15px;
+    }
+    .app-header h1 {
+        font-size: 1.25rem;
+    }
+}
 
 .panel {
     background-color: var(--card-bg);
@@ -69,6 +83,7 @@ body {
     padding: 20px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
+    min-width: 0;
 }
 
 .panel h2 {
@@ -76,4 +91,20 @@ body {
     margin-bottom: 16px;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--bg-color);
+    line-height: 1.4;
+}
+
+button,
+input,
+select {
+    transition: 
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
 }

@@ -74,15 +74,39 @@
     margin-bottom: 4px;
 }
 
-/* Overdue Loan Highlight (For GT-104) */
+/* GT-105: Overdue Loan Highlight */
 .loan-card.overdue {
     background-color: var(--danger-bg);
     border-color: #feb2b2;
     border-left-color: #e53e3e;
 }
+.loan-card.overdue h4 {
+    color: var(--danger-text);
+}
+.overdue-label {
+    display: inline-block;
+    background-color: #e53e3e;
+    color: #ffffff;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
 
 .loan-card.overdue p {
     color: var(--danger-text);
+}
+/*GT-104: Return equipment button */
+.return-btn {
+    background-color: var(--primary);
+}
+.return-btn:hover {
+    background-color: var(--primary);
+}
+.return-btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
 }
 
 /* Buttons & Inputs (For GT-101) */
@@ -121,11 +145,13 @@
     left: 0;
     width: 100%;
     height: 100%;
+    padding: 16px;
     background: rgba(0, 0, 0, 0.5);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    
 }
 
 #checkout-modal.hidden {
@@ -138,9 +164,23 @@
     border-radius: 10px;
     width: 90%;
     max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
+.modal-content input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+.modal-content button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
+.modal-content button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
 .modal-content input {
     display: block;
     width: 100%;
@@ -163,4 +203,40 @@
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 12px;
+}
+.search-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+.search-container input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+.clear-search-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #718096;
+    color: white;
+    cursor: pointer;
+}
+.clear-search-btn:hover {
+    background-color: #4a5568;
+}
+.search-results-count {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

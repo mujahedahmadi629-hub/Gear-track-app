@@ -93,7 +93,9 @@ async function renderEquipmentList() {
   container.replaceChildren();
   if (filterItems.length === 0) {
     const message = document.createElement(`p`);
-    message.textContent = `No equipment found.`;
+    message.textContent = searchTerm
+        ? "No equipment matching your search"
+        : "No equipment found.";
     container.appendChild(message);
     return;
   }
@@ -222,22 +224,49 @@ function openCheckoutModal(equipmentId) {
   document.getElementById(`equipment-id`).value = equipmentId;
 
   document.getElementById(`checkout-modal`).classList.remove(`hidden`);
+  
+  document.getElementById("borrower-name").focus();
 }
 
 async function handleCheckoutSubmit(event) {
   event.preventDefault();
 
+  const submitButton = event.submitter;
+
+  if (submitButton) {
+    submitButton.disabled = true;
+  }
+
   const equipmentId = document.getElementById(`equipment-id`).value;
-  const borrowerName = document.getElementById("borrower-name").value;
-  const borrowerEmail = document.getElementById("borrower-email").value;
+  const borrowerName = document.getElementById("borrower-name").value.trim();
+  const borrowerEmail = document.getElementById("borrower-email").value.trim();
   const dueDate = document.getElementById(`return-date`).value;
 
+  if (!borrowerName || !borrowerEmail || !dueDate) {
+    alert("Please complete all checkout fields.");
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(borrowerEmail)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  const today = new Date().toISOString().split("T")[0];
+
+  if (dueDate < today) {
+    alert("Return date cannot be in the past.");
+    return;
+  }
+
+  try{
   await dataService.saveLoan({
     equipmentId,
     borrowerName,
     borrowerEmail,
     dueDate,
   });
+  alert("Equipment successfully checked out!");
 
   document.getElementById(`checkout-form`).reset();
   closeCheckoutModal();
@@ -245,7 +274,18 @@ async function handleCheckoutSubmit(event) {
   // Refresh the equipment and active loans
   await renderEquipmentList();
   await renderActiveLoans();
+} catch (error) {
+    alert(error.message || "Unable to checkout equipment.");
+
+    }finally {
+    if (submitButton){
+        submitButton.disabled = false;
+    }
 }
+ 
+
 function closeCheckoutModal() {
-  document.getElementById(`checkout-modal`).classList.add(`hidden`);
+    document.getElementById(`checkout-modal`)
+    .classList.add(`hidden`);
+}
 }
