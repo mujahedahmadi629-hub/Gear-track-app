@@ -1,5 +1,7 @@
 /* css/components.css - Component level styles */
 
+/* Removes default bullet points and displays items vertically
+ with spacing. */
 /* Item Lists */
 .item-list {
   list-style: none;
@@ -7,34 +9,38 @@
   flex-direction: column;
   gap: 12px;
 }
-
+/* Styles each equipment card with padding, rounded corners
+ and a border. */
 /* Equipment Cards */
 .equipment-card {
   padding: 14px 18px;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
   background-color: #fafafa;
+  /* Adds a smooth animation when the card is hovered over. */
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
 }
 
+/* Slightly moves the card upwards and adds a shadow on hover. */
 .equipment-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
-
+/* Styles the equipment card heading. */
 .equipment-card h3 {
   font-size: 1rem;
   margin-bottom: 4px;
 }
-
+/* Styles the paragraph text inside equipment cards. */
 .equipment-card p {
   font-size: 0.875rem;
   color: var(--text-muted);
 }
 
 /* Badges */
+/* Displays small labels with a background colour and rounded edges. */
 .badge {
   display: inline-block;
   padding: 2px 8px;
@@ -46,16 +52,18 @@
   margin-bottom: 8px;
 }
 
-/* Status variants */
+/* Equipment Status variants */
+/* Adds a green left border to available equipment cards. */
 .status-available {
   border-left: 4px solid #38a169;
 }
-
+/* Adds an orange left border to equipment that is currently loaned. */
 .status-loaned {
   border-left: 4px solid #dd6b20;
 }
 
 /* Loan Cards */
+/* Styles each active loan card with spacing, a border and a background. */
 .loan-card {
   padding: 14px 18px;
   border-radius: var(--radius);
@@ -63,13 +71,13 @@
   background-color: #ffffff;
   border-left: 4px solid var(--primary);
 }
-
+/* Styles the heading inside each loan card. */
 .loan-card h4 {
   font-size: 1rem;
   color: var(--text-main);
   margin-bottom: 6px;
 }
-
+/* Styles the loan information displayed inside paragraphs. */
 .loan-card p {
   font-size: 0.875rem;
   color: var(--text-muted);
@@ -77,14 +85,18 @@
 }
 
 /* GT-105: Overdue Loan Highlight */
+/* Highlights overdue loan cards with a light red background and red border. */
 .loan-card.overdue {
   background-color: var(--danger-bg);
   border-color: #feb2b2;
   border-left-color: #e53e3e;
 }
+/* Changes the heading colour to indicate an overdue loan. */
 .loan-card.overdue h4 {
   color: var(--danger-text);
 }
+/* Creates a red label to clearly identify overdue loans. */
+
 .overdue-label {
   display: inline-block;
   background-color: #e53e3e;
@@ -95,23 +107,27 @@
   font-weight: 700;
   margin-bottom: 8px;
 }
-
+/* Changes paragraph text inside overdue cards to a warning colour. */
 .loan-card.overdue p {
   color: var(--danger-text);
 }
 /*GT-104: Return equipment button */
+/* Applies the primary theme colour to the return button. */
 .return-btn {
   background-color: var(--primary);
 }
+/* Changes the button background when the user hovers over it. */
 .return-btn:hover {
   background-color: var(--primary-hover);
 }
+/* Adds a visible outline when the return button receives keyboard focus. */
 .return-btn:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
 
 /* Buttons & Inputs (For GT-101) */
+/* Defines the shared appearance of primary buttons. */
 .btn {
   display: inline-block;
   padding: 8px 16px;
@@ -124,23 +140,25 @@
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
-
+/* Changes the primary button background on hover. */
 .btn:hover {
   background-color: var(--primary-hover);
 }
-
+/* Styles secondary buttons using a grey background. */
 .btn-secondary {
   background-color: #718096;
 }
-
+/* Darkens the secondary button when hovered over. */
 .btn-secondary:hover {
   background-color: #4a5568;
 }
+/* Hides elements when the hidden class is applied. */
 .hidden {
   display: none !important;
 }
 
 /* GT-101: Checkout Modal Styling */
+/* Positions the checkout modal over the entire page. */
 #checkout-modal {
   position: fixed;
   top: 0;
@@ -149,16 +167,17 @@
   height: 100%;
   padding: 16px;
   background: rgba(0, 0, 0, 0.5);
-  display: flex;
+  display: flex; /* Centres the modal content horizontally 
+  and vertically. */
   justify-content: center;
   align-items: center;
   z-index: 1000;
 }
-
+/* Ensures the checkout modal remains hidden when the hidden class is present. */
 #checkout-modal.hidden {
   display: none !important;
 }
-
+/* Styles the white content box displayed inside the checkout modal. */
 .modal-content {
   background: white;
   padding: 25px;
@@ -169,19 +188,24 @@
   overflow-y: auto;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
+/* Highlights form inputs when they receive focus. */
 .modal-content input:focus {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+/* Makes disabled modal buttons appear faded and prevents the pointer cursor. */
 .modal-content button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+/* Adds a visible focus outline to modal buttons for keyboard users. */
 
 .modal-content button:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
+/* Makes modal form inputs fill the available width with suitable spacing. */
+
 .modal-content input {
   display: block;
   width: 100%;
@@ -189,11 +213,14 @@
   margin: 8px 0 15px;
   box-sizing: border-box;
 }
+/* Adds spacing around buttons inside the modal and displays a pointer cursor. */
 
 .modal-content button {
   margin: 5px;
   cursor: pointer;
 }
+/* GT-105: OVERDUE SUMMARY */
+/* Displays the overdue loan count in a noticeable warning-style label. */
 .overdue-summary {
   display: inline-block;
   background-color: var(--danger-bg);
@@ -205,11 +232,16 @@
   font-weight: bold;
   margin-bottom: 12px;
 }
+/*GT-106: LIVE INVENTORY SEARCH*/
+/* Places the search input and its controls next to each other. */
+
 .search-container {
   display: flex;
   gap: 8px;
   margin-bottom: 15px;
 }
+/* Allows the search input to expand while preventing
+ it from overflowing. */
 .search-container input {
   flex: 1;
   min-width: 0;
@@ -217,10 +249,12 @@
   border: 1px solid var(--border-color);
   border-radius: 6px;
 }
+/* Adds a visible outline when the search input receives focus. */
 .search-container input:focus {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+/* Styles the clear-search button with a grey background. */
 .clear-search-btn {
   padding: 8px 12px;
   border: none;
@@ -229,14 +263,17 @@
   color: white;
   cursor: pointer;
 }
+/* Darkens the clear-search button when hovered over. */
 .clear-search-btn:hover {
   background-color: #4a5568;
 }
+/* Styles the text displaying the number of search results. */
 .search-results-count {
   font-size: 0.875rem;
   color: var(--text-muted);
   margin-bottom: 10px;
 }
+/* Makes all disabled buttons appear faded and prevents the pointer */
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;

@@ -1,3 +1,11 @@
+/* CSS VARIABLES AND THEME SETTINGS */
+
+/* Defines reusable colours, fonts, shadows and border radius values
+that can be used throughout the application. */
+/* Main font family used across the application. */
+/* Main page and card colours. */
+/* Main and secondary text colours. */
+/* Border colour used around panels and form elements. */
 :root {
   --font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
@@ -21,13 +29,16 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --radius: 8px;
 }
+/* Applies consistent box sizing and removes default browser
+margins and padding from all elements. */
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
+/* Sets the main font, background, text colour and spacing
+for the entire application. */
 body {
   font-family: var(--font-family);
   background-color: var(--bg-color);
@@ -35,7 +46,8 @@ body {
   line-height: 1.5;
   padding: 24px;
 }
-
+/* Centres the application header and gives it a card-style
+appearance with spacing, rounded corners and a shadow. */
 .app-header {
   max-width: 1200px;
   margin: 0 auto 24px auto;
@@ -44,12 +56,14 @@ body {
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
+/* Styles the main application heading. */
 
 .app-header h1 {
   font-size: 1.5rem;
   color: var(--text-main);
 }
-
+/* Creates the main dashboard layout using CSS Grid.
+Displays panels in a single column by default. */
 .dashboard {
   max-width: 1200px;
   margin: 0 auto;
@@ -57,12 +71,15 @@ body {
   grid-template-columns: 1fr;
   gap: 24px;
 }
-
+/* On screens 768px or wider, displays dashboard panels
+in two equal-width columns. */
 @media (min-width: 768px) {
   .dashboard {
     grid-template-columns: 1fr 1fr;
   }
 }
+/* Adjusts spacing and heading sizes for smaller screens
+to make the application easier to use on mobile devices. */
 @media (max-width: 767px) {
   body {
     padding: 12px;
@@ -70,6 +87,8 @@ body {
   .app-header {
     padding: 14px;
   }
+  /* Styles each dashboard panel with a white background,
+rounded corners, padding, a border and a subtle shadow. */
   .panel {
     padding: 15px;
   }
@@ -86,7 +105,8 @@ body {
   border: 1px solid var(--border-color);
   min-width: 0;
 }
-
+/* Styles panel headings with spacing and a bottom border
+to separate headings from their content. */
 .panel h2 {
   font-size: 1.2rem;
   margin-bottom: 16px;
@@ -94,7 +114,8 @@ body {
   border-bottom: 2px solid var(--bg-color);
   line-height: 1.4;
 }
-
+/* Adds smooth transitions to buttons, inputs and select
+elements when their background, border or shadow changes. */
 button,
 input,
 select {
@@ -103,6 +124,9 @@ select {
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
+/* Adds a visible outline when buttons, inputs and select
+elements receive keyboard focus. This helps users navigate
+the application without using a mouse. */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
