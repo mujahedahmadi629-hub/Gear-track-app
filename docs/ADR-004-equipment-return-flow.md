@@ -14,6 +14,7 @@ Decision
 To handle the equipment return procedure, a returnLoan(loanId) method was added to dataService.js. The loan status changes from active to returned and the associated equipment status changes from loaned to available when a user selects the Mark Returned button on an active loan card.
 Following the return process, the Active Loans section and equipment list are instantly updated. Only loans that are currently active are shown in the Active Loans screen after returned loans are eliminated.
 
+Before modifiying the loan`s state, the returnLoan() method verifies that it is now active. This stops the processing of a loan that has already been returned.
 
 Consequences
 

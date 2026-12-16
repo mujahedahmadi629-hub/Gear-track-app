@@ -24,7 +24,8 @@ Consequences:
 3- Equipment status updates to loaned.
 4-Active loans refresh  automatically.
 5- The check out form can closed and opend without leaving the dashboard.
+6- User are prevented from submitting invalid or incomplete form detials during the checkout process.
 
-Alternatives Put Into Account
+Alternatives Considered
 Because a modal offers a neater interface and only appears when the user chooses
 the check out equipment, keeping the displayed on the dashboard was not chosen.
